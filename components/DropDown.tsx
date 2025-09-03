@@ -33,16 +33,16 @@ export default function SubCategoryDropdown({
     <div className="w-full max-w-md ">
       <Listbox value={selected} onChange={setSelected}>
         <div className="relative">
-          <Listbox.Button className="w-full p-2 border border-gray-400 rounded-lg text-left bg-white">
+          <Listbox.Button className="w-full p-2 border border-gray-50/10 rounded-lg text-left primary">
             {selected?.name || `Select ${title}`}
           </Listbox.Button>
 
-          <Listbox.Options className="absolute w-full mt-1 max-h-60 overflow-auto bg-white border border-gray-300 rounded-lg shadow-md z-40">
+          <Listbox.Options className="absolute w-full mt-1 max-h-60 overflow-auto primary border border-gray-50/10 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg shadow-md z-40">
             {subCategoriesProp.map((category) => (
               <Listbox.Option
                 key={category._id}
                 value={category}
-                className="flex items-center justify-between px-3 py-2 hover:bg-gray-100 cursor-pointer"
+                className="flex items-center justify-between px-3 py-2 hover:adminbg cursor-pointer"
               >
                 <span>{category.name}</span>
                 <button
@@ -60,7 +60,7 @@ export default function SubCategoryDropdown({
 
             <Listbox.Option
               value="addMore"
-              className="px-3 py-2 bg-blue-100 text-blue-800 hover:bg-blue-200 font-medium"
+              className="px-3 py-2 adminbg fortext hover:bg-blue-200 font-medium"
               onClick={(e) => {
                 e.stopPropagation();
                 onAddMore();

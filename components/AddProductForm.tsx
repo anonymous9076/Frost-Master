@@ -306,7 +306,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
   };
   return (
     <div className="min-h-screen flex items-center z-90 fixed top-0 left-0 w-full h-screen  justify-end bg-black/50">
-      <div className="bg-white h-[100%] relative  py-4 rounded-lg shadow-2xl min-w-[320px] w-[45%] ">
+      <div className="adminbg h-[100%] relative  py-4 rounded-lg shadow-2xl min-w-[320px] w-[45%] ">
         {/* for category delete  */}
         {showModel && (
           <DeleteModel
@@ -332,22 +332,22 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
           ></DeleteModel>
         )}
         {addModelOpen ? (
-          <div className="absolute z-50 h-full w-full bg-black/10 flex items-center justify-center top-0 left-0">
-            <div className="h-fit rounded-lg w-[400px] bg-white shadow-lg shadow-gray-400 p-3">
-              <div className="text-xl font-bold text-blue-400 w-full text-center">
+          <div className="absolute z-50 h-full w-full fortext bg-black/10 flex items-center justify-center top-0 left-0">
+            <div className="h-fit rounded-lg w-[400px] primary  shadow-sm shadow-gray-400 p-3">
+              <div className="text-xl font-bold  w-full text-center">
                 Add New {addNewCats}
               </div>
               <input
                 name={addNewCats}
                 onChange={handleAddNewCat}
-                className="w-full border px-2 py-1 rounded-lg my-4 text-black focus:outline-blue-400 border-gray-300"
+                className="w-full border px-2 py-1 adminbg rounded-lg my-4 border-gray-50/10"
                 type="text"
                 placeholder={`Enter the ${addNewCats} `}
               ></input>
               <div className="w-full h-fit mt-3 flex justify-end space-x-3">
                 <button
                   type="submit"
-                  className="px-4  text-gray-600 border border-gray-300 font-bold py-1 rounded-lg transition duration-300"
+                  className="px-4  fortext border border-gray-300 font-bold py-1 rounded-lg transition duration-300"
                   onClick={() => setAddModelOpen(false)}
                 >
                   Cancel
@@ -355,7 +355,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 <button
                   onClick={handleSubmitNewCat}
                   type="submit"
-                  className="px-4 bg-blue-400 hover:bg-blue-500 text-white font-bold py-1 rounded-lg transition duration-300"
+                  className="px-4 adminbg fortext font-bold py-1 rounded-lg transition duration-300"
                 >
                   Submit
                 </button>
@@ -365,13 +365,13 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
         ) : (
           ""
         )}
-        <div className="text-2xl font-bold text-blue-400 w-full  mt-4 mb-6  text-center">
+        <div className="text-2xl font-bold fortext w-full  mt-4 mb-6  text-center">
           Add New Product
         </div>
         {dataUploaded ? (
           <div className="px-7 w-full">
             <h2 className="text-[25px] font-bold">Product Images</h2>
-            <div className="text-blue-400 cursor-pointer border border-blue-400 rounded-lg w-full flex items-center relative justify-center py-[3rem]">
+            <div className="fortext cursor-pointer border border-gray-50/10 rounded-lg w-full flex items-center relative justify-center py-[3rem]">
               <button className="flex items-center gap-1 ">
                 {" "}
                 <MdOpenInBrowser></MdOpenInBrowser>Browse Images
@@ -381,15 +381,15 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 accept="image/*"
                 multiple
                 onChange={(e) => handleInputImages(e)}
-                className=" w-full h-full top-0 left-0 bg-red-500 absolute inset-0 opacity-0"
+                className=" w-full h-full top-0 left-0  absolute inset-0 opacity-0"
               ></input>
             </div>
-            <div className="text-gray-500  space-y-2 my-[2rem]">
+            <div className="fortext  space-y-2 my-[2rem]">
               {images &&
                 images.map((item: any, index: any) => (
                   <div
                     key={index}
-                    className="w-full border border-gray-100 rounded-md px-3 py-2 shadow-md flex items-center gap-2 justify-between"
+                    className="w-full border border-gray-50/10 rounded-md px-3 py-2 shadow-md flex items-center gap-2 justify-between"
                   >
                     <FaImage></FaImage>
                     <p className="flex-1">{item.name}</p>
@@ -402,21 +402,21 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                   </div>
                 ))}
             </div>
-            <p className="text-slate-600">
+            <p className="fortext">
               <span>Note:</span> You can only upload 5 images at most for the
               Refrence
             </p>
             <div className="w-full h-fit mt-5 flex justify-end space-x-3">
               <button
                 type="submit"
-                className="px-4  text-gray-600 border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
+                className="px-4  fortext border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
                 onClick={handleCloseModel}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 bg-blue-400 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
+                className="px-4 adminbg fortext font-bold py-3 rounded-lg transition duration-300"
                 onClick={() => {
                   handleCloseModel();
                   submitFiles();
@@ -429,12 +429,12 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
         ) : dataUploaded2 ? (
           <form
             onSubmit={handleSubmit2}
-            className="flex flex-col overflow-y-auto px-7 text-gray-500 gap-4 h-[90%]"
+            className="flex flex-col overflow-y-auto px-7 fortext gap-4 h-[90%]"
           >
             {/* Suitable For */}
             <h2 className="text-[25px] font-bold">Product Specifications</h2>
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Suitable For
               </label>
               <input
@@ -443,39 +443,39 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.suitableFor}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Decks */}
             <div>
-              <label className="block text-gray-600 font-medium">Decks</label>
+              <label className="block fortext font-medium">Decks</label>
               <input
                 type="text"
                 name="decks"
                 value={formDataProductSpec.decks}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Trays */}
             <div>
-              <label className="block text-gray-600 font-medium">Trays</label>
+              <label className="block fortext font-medium">Trays</label>
               <input
                 type="text"
                 name="trays"
                 value={formDataProductSpec.trays}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Maximum Temperature */}
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Maximum Temperature
               </label>
               <input
@@ -484,14 +484,14 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.maximumTemperature}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Material Front & Body */}
             <div className="w-full flex items-center gap-3">
               <div className="w-full">
-                <label className="block text-gray-600 font-medium">
+                <label className="block fortext font-medium">
                   Material Front
                 </label>
                 <input
@@ -500,11 +500,11 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                   value={formDataProductSpec.materialFront}
                   onChange={handleChangeProductSpec}
                   required
-                  className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                  className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
                 />
               </div>
               <div className="w-full">
-                <label className="block text-gray-600 font-medium">
+                <label className="block fortext font-medium">
                   Material Body
                 </label>
                 <input
@@ -513,14 +513,14 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                   value={formDataProductSpec.materialBody}
                   onChange={handleChangeProductSpec}
                   required
-                  className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                  className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
                 />
               </div>
             </div>
 
             {/* Power Type */}
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Power Type
               </label>
               <input
@@ -529,13 +529,13 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.powerType}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Ignition Type */}
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Ignition Type
               </label>
               <input
@@ -544,13 +544,13 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.ignitionType}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Energy Efficiency */}
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Energy Efficiency
               </label>
               <input
@@ -559,13 +559,13 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.energyEfficiency}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Fuel Consumption */}
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Fuel Consumption
               </label>
               <input
@@ -574,7 +574,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.fuelConsumption}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
@@ -587,14 +587,14 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 onChange={handleChangeProductSpec}
                 className="mr-2 transition duration-300"
               />
-              <label className="text-gray-600 font-medium">
+              <label className="fortext font-medium">
                 Digital Display
               </label>
             </div>
 
             {/* Temperature Control */}
             <div>
-              <label className="block text-gray-600 font-medium">
+              <label className="block fortext font-medium">
                 Temperature Control
               </label>
               <input
@@ -603,33 +603,33 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formDataProductSpec.temperatureControl}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Safety */}
             <div>
-              <label className="block text-gray-600 font-medium">Safety</label>
+              <label className="block fortext font-medium">Safety</label>
               <input
                 type="text"
                 name="safety"
                 value={formDataProductSpec.safety}
                 onChange={handleChangeProductSpec}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
             {/* Usage */}
             <div className="mb-4">
-              <label className="block text-gray-600 font-medium">Usage</label>
+              <label className="block fortext font-medium">Usage</label>
               <textarea
                 name="usage"
                 value={formDataProductSpec.usage}
                 onChange={handleChangeProductSpec}
                 rows={3}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2  transition duration-300"
               />
             </div>
 
@@ -637,14 +637,14 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
             <div className="w-full h-fit mt-3 flex justify-end space-x-3">
               <button
                 type="button"
-                className="px-4 text-gray-600 border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
+                className="px-4 fortext border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
                 onClick={handleCloseModel}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 bg-blue-400 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
+                className="px-4 adminbg fortext font-bold py-3 rounded-lg transition duration-300"
               >
                 Submit Form
               </button>
@@ -653,13 +653,13 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className=" flex flex-col overflow-y-auto px-7 text-gray-500 gap-4 h-[90%]"
+            className=" flex flex-col overflow-y-auto px-7 fortext gap-4 h-[90%]"
           >
             {/* Product Title */}
-            <h2 className="text-[25px] font-bold">Product Details</h2>
+            <h2 className="text-[25px] fortext font-bold">Product Details</h2>
 
             <div>
-              <label className="block text-gray-600 font-medium ">
+              <label className="block fortext font-medium ">
                 Product Title
               </label>
               <input
@@ -668,20 +668,20 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formData.productTitle}
                 onChange={handleChange}
                 required
-                className="w-full p-2 border border-gray-400 rounded-lg  focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full p-2 border border-gray-50/10 rounded-lg  focus:outline-none focus:ring-2 "
               />
             </div>
 
             {/* Price */}
             <div>
-              <label className="block text-gray-600 font-medium ">Price</label>
+              <label className="block fortext font-medium ">Price</label>
               <input
                 type="number"
                 name="price"
                 value={formData.price}
                 onChange={handleChange}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
               />
             </div>
 
@@ -689,7 +689,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
               {/* Category */}
 
               <div className="w-full">
-                <label className="flex justify-between items-center text-gray-600 font-medium">
+                <label className="flex justify-between items-center fortext font-medium">
                   Category
                 </label>
                 <SubCategoryDropdown
@@ -708,7 +708,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
 
               {/* subcategories */}
               <div className="w-full">
-                <label className=" justify-between items-center text-gray-600 flex font-medium">
+                <label className=" justify-between items-center fortext flex font-medium">
                   Sub-Category
                 </label>
                 <SubCategoryDropdown
@@ -727,7 +727,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
 
               {/* Material */}
               <div className="w-full">
-                <label className="block text-gray-600 font-medium ">
+                <label className="block fortext font-medium ">
                   Material
                 </label>
                 <select
@@ -735,7 +735,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                   value={formData.material}
                   onChange={handleChange}
                   required
-                  className="w-full p-[10px] border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-full p-[10px] border primary rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
                 >
                   {materials.map((material) => (
                     <option key={material} value={material}>
@@ -749,7 +749,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
             {/* Ratings */}
             {/*
             <div>
-              <label className="block text-gray-600 font-medium ">
+              <label className="block fortext font-medium ">
                 Ratings (0 to 5)
               </label>
               <input
@@ -761,34 +761,35 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 max="5"
                 step="0.1"
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
               />
             </div>
 */}
             {/* Stock */}
             {/* <div className="">
-              <label className="block text-gray-600 font-medium ">Stock</label>
+              <label className="block fortext font-medium ">Stock</label>
               <input
                 type="number"
                 name="stock"
                 value={formData.stock}
                 onChange={handleChange}
                 required
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
               />
             </div> */}
             {/* Product Description */}
             <div className="">
-              <label className="block text-gray-500 font-medium ">
+              <label className="block fortext font-medium ">
                 Product Description
               </label>
               <textarea
                 name="productDescription"
                 value={formData.productDescription}
                 onChange={handleChange}
+                placeholder="write someting "
                 required
                 rows={4}
-                className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
               />
             </div>
 
@@ -796,14 +797,14 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
             <div className="w-full h-fit mt-3 flex justify-end space-x-3">
               <button
                 type="submit"
-                className="px-4  text-gray-600 border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
+                className="px-4  fortext border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
                 onClick={handleCloseModel}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 bg-blue-400 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
+                className="px-4 bg-[#35736E] hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
               >
                 Submit Form
               </button>

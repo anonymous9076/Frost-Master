@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 const Sidebar = dynamic(() => import("@/components/Sidebar"));
 import React, { useEffect, useState } from "react";
@@ -120,7 +119,7 @@ const ProductManagement = () => {
   }, [currentPage, debouncedData, productCategory]);
   return (
     <AdminLayout>
-      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex bg-gray-100 relative">
+      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex fortext relative">
         {showModel ? (
           <DeleteModel
             handleCloseModel={handleCloseModel}
@@ -151,52 +150,32 @@ const ProductManagement = () => {
         )}
         <Sidebar></Sidebar>
         <div className="flex-1  h-[100dvh] text-gray-700 ">
-          <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-            Products Management
-            {/* <span className="w-fit h-fit relative">
-    <div className="h-screen  w-full flex bg-gray-100 relative">
-      {showModel?<DeleteModel handleCloseModel={handleCloseModel} category={'Product'}></DeleteModel>:''}
-      {showModel1?<AddProductForm handleCloseModel={handleCloseAddProductModel}></AddProductForm>:''}
-      {showModel2?<EditProductForm handleCloseModel={handleCloseEditProductModel} title='Product' fields={product.productFields} data={product.productData} onsubmit={handleUpdateForm} ></EditProductForm>:''}
-      <Sidebar ></Sidebar>
-      <div className="flex-1 h-full text-gray-700 ">
-        <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-          Products Management Metrics
-          {/* <span className="w-fit h-fit relative">
-            <input
-              type="search"
-              className="outline-none py-1 rounded-md px-2 font-normal border-2 text-[15px] border-gray-300 w-[350px]"
-              placeholder="Search Order ID or Customer Name..."
-            ></input>
-            <span className=" absolute right-3 top-[6px] text-gray-500 ">
-              <IoIosSearch></IoIosSearch>
-            </span>
-          </span> */}
+          <div className="primary w-full h-[70px] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-end">
             <span
-              className="px-3 py-1 rounded-md bg-blue-400 text-white text-[16px] font-normal hover:shadow-lg cursor-pointer"
-              onClick={() => setShowModel1(true)}
+              className="px-3 py-1 rounded-md  adminbg fortext text-[16px] font-normal hover:shadow-lg cursor-pointer"
+              onClick={() => setShowModel1((prev) => !prev)}
             >
               + New Product
             </span>
           </div>
           <div className=" max-w-[90dvw] mx-auto h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            <div className="px-[2rem] sm:px-[4rem] w-full bg-gray-100 min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
-              <div className="bg-white h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
-                <span className="w-full flex  items-start flex-col ">
+            <div className="px-[2rem] sm:px-[4rem] w-full adminbg space-y-5  min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
+              <div className="primary h-[5rem]  w-full rounded-lg px-[1.5rem] fortext flex items-center gap-3">
+                <span className="w-full flex  items-start flex-col  ">
                   Search
                   <input
                     type="search"
                     value={searchProduct}
                     onChange={(e) => setSearchProduct(e.target.value)}
                     placeholder="Search by Product Name"
-                    className="bg-gray-100 py-1 px-2 w-full border-2 border-gray-200 rounded-md  "
+                    className="adminbg fortext py-1 px-2 w-full border-2 border-gray-50/10 rounded-md  "
                   ></input>
                 </span>
                 <span className="flex items-start flex-col ">
                   Category
                   <select
                     onChange={(e) => setProductCategory(e.target.value)}
-                    className="bg-gray-100 py-1 px-2 w-[160px] border-2 border-gray-200 rounded-md  "
+                    className="adminbg py-1 px-2 w-[160px] border-2 border-gray-50/10 rounded-md  "
                   >
                     <option value="none">None</option>
                     {productsCategory?.map((item, index) => (
@@ -207,8 +186,9 @@ const ProductManagement = () => {
                   </select>
                 </span>
               </div>
-              <div className=" h-fit max-h-[60dvh] overflow-y-auto  w-full  pt-[2rem]">
-                <ul className=" m-0 p-0 flex items-center  px-[1.5rem]">
+              <div className="h-fit max-h-[60dvh]  primary rounded-lg overflow-y-auto w-full">
+                {/* Header */}
+                <ul className="mx-0 p-0 flex items-center primary2 fortext py-3 rounded-lg shadow-sm px-[1.5rem]">
                   <li className="w-[35%]">Product Name</li>
                   <li className="w-[25%]">Category</li>
                   <li className="w-[16%]">Price</li>
@@ -216,58 +196,63 @@ const ProductManagement = () => {
                   <li className="w-[11%]">Actions</li>
                 </ul>
 
-                {products
-                  ? products.map((item: productsData, index: number) => (
-                      <ul
-                        className=" my-1 p-0 flex items-center py-3 px-[1.5rem] bg-white rounded-sm shadow-sm  "
-                        key={index}
-                      >
-                        <li className="w-[35%]  whitespace-nowrap overflow-ellipsis">
-                          {item?.productTitle}
-                        </li>
-                        <li className="w-[25%] whitespace-nowrap overflow-hidden">
-                          {item?.category}
-                        </li>
-                        <li className="w-[16%] flex h-full gap-1 items-center">
-                          {item?.price}
-                        </li>
+                {/* Records */}
+                {products ? (
+                  products.map((item: productsData, index: number) => (
+                    <ul
+                      key={index}
+                      className="my-1 p-0 flex items-center py-3 px-[1.5rem] primary2 fortext rounded-lg shadow-sm"
+                    >
+                      <li className="w-[35%] line-clamp-1 pr-2">
+                        {item?.productTitle}
+                      </li>
+                      <li className="w-[25%] line-clamp-1 pr-2">
+                        {item?.category}
+                      </li>
+                      <li className="w-[16%] flex h-full gap-1 items-center">
+                        {item?.price}
+                      </li>
+                      <li className="w-[18%]">{dateFormate(item.date)}</li>
 
-                        <li className="w-[18%]">{dateFormate(item.date)}</li>
-                        <li className="w-[11%] flex items-center gap-3">
-                          {/* <span className="text-[18px] text-blue-400" title="view"><LuEye></LuEye></span> */}
-                          <span
-                            className="text-[16px] text-blue-400 cursor-pointer"
-                            title="edit"
-                            onClick={() => {
-                              setShowModel2(true);
-                              setProductId(item?._id);
-                            }}
-                          >
-                            <FiEdit></FiEdit>
-                          </span>
-                          <span
-                            className="text-[16px] text-red-400 cursor-pointer"
-                            title="Delete"
-                            onClick={() => {
-                              setShowModel(true);
-                              setProductId(item?._id);
-                            }}
-                          >
-                            <FaRegTrashAlt></FaRegTrashAlt>
-                          </span>
-                        </li>
-                      </ul>
-                    ))
-                  : ""}
+                      <li className="w-[11%] flex items-center gap-3">
+                        <span
+                          className="text-[18px] fortext cursor-pointer"
+                          title="edit"
+                          onClick={() => {
+                            setShowModel2(true);
+                            setProductId(item?._id);
+                          }}
+                        >
+                          <FiEdit />
+                        </span>
+                        <span
+                          className="text-[18px] text-red-700 cursor-pointer"
+                          title="Delete"
+                          onClick={() => {
+                            setShowModel(true);
+                            setProductId(item?._id);
+                          }}
+                        >
+                          <FaRegTrashAlt />
+                        </span>
+                      </li>
+                    </ul>
+                  ))
+                ) : (
+                  <div className="w-full text-center py-5 text-md fortext">
+                    No Data Found
+                  </div>
+                )}
               </div>
-              <div className="  flex items-center justify-between  w-full">
+
+             {products? <div className="  flex items-center justify-between  w-full">
                 <Pagination
                   totalPages={totalPages}
                   currentPage={currentPage}
                   handleOnChange={handleOnChange}
                   user="admin"
                 ></Pagination>
-              </div>
+              </div>:""}
             </div>
           </div>
         </div>
