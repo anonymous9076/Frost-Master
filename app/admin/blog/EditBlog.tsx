@@ -84,16 +84,22 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
   return (
     <form
       onSubmit={handleFormSubmit}
-      className="w-full grid grid-cols-2 h-fit gap-3"
+      className="w-full grid grid-cols-2 fortext h-fit gap-3"
     >
+       <span
+          className="fortext"
+          onClick={handleCloseModel1}
+        >
+          Back
+        </span>
       <h2 className="text-[25px] font-bold col-span-2">Edit Blog Post</h2>
 
       {/* Title */}
       <div className="col-span-2">
-        <label className="block mb-1 font-medium text-gray-700">Title</label>
+        <label className="block mb-1 font-medium fortext">Title</label>
         <input
           type="text"
-          className="w-full border bg-white border-gray-200 outline-none rounded-lg px-3 py-2"
+          className="w-full border adminbg border-gray-50/10 outline-none rounded-lg px-3 py-2"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Enter blog title"
@@ -103,10 +109,10 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
 
       {/* Category */}
       <div>
-        <label className="block mb-1 font-medium text-gray-700">Category</label>
+        <label className="block mb-1 font-medium fortext">Category</label>
         <input
           type="text"
-          className="w-full border bg-white border-gray-200 outline-none rounded-lg px-3 py-2"
+          className="w-full border adminbg border-gray-50/10 outline-none rounded-lg px-3 py-2"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           placeholder="Enter blog category"
@@ -116,11 +122,11 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
 
       {/* Status */}
       <div>
-        <label className="block mb-1 font-medium text-gray-700">Status</label>
+        <label className="block mb-1 font-medium fortext">Status</label>
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="w-full border bg-white border-gray-200 outline-none rounded-lg px-3 py-2"
+          className="w-full border adminbg border-gray-50/10 outline-none rounded-lg px-3 py-2"
           required
         >
           <option value="draft">Draft</option>
@@ -131,10 +137,10 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
 
       {/* Image Upload */}
       <div className="col-span-2">
-        <label className="block mb-2 font-medium text-gray-700">
+        <label className="block mb-2 font-medium fortext">
           Upload Blog Image
         </label>
-        <div className="text-blue-400 bg-white cursor-pointer border border-blue-400 rounded-lg w-full flex items-center relative justify-center py-[3rem]">
+        <div className=" adminbg cursor-pointer border border-gray-50/10 rounded-lg w-full flex items-center relative justify-center py-[3rem]">
           <button type="button" className="flex items-center gap-1">
             <MdOpenInBrowser />
             Browse Image
@@ -148,7 +154,7 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
         </div>
 
         {imagePreview && (
-          <div className="flex justify-between items-center border px-3 py-2 mt-2 rounded-md shadow-md">
+          <div className="flex justify-between items-center border border-gray-50/10 adminbg px-3 py-2 mt-2 rounded-md shadow-md">
             <div className="flex items-center gap-2">
               <Image
                 // src={imagePreview}
@@ -172,13 +178,13 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
 
       {/* Content */}
       <div className="col-span-2">
-        <label className="block mb-1 font-medium text-gray-700">Content</label>
+        <label className="block mb-1 font-medium fortext">Content</label>
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={6}
           placeholder="Write blog content..."
-          className="w-full border bg-white border-gray-200 outline-none rounded-lg px-3 py-2"
+          className="w-full border adminbg border-gray-50/10 outline-none rounded-lg px-3 py-2"
           required
         />
       </div>
@@ -187,7 +193,7 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
       <div className="w-full flex col-span-2 justify-end space-x-3">
         <button
           type="button"
-          className="px-4 text-gray-600 border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
+          className="px-4 fortext border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
           onClick={handleCloseModel1}
           disabled={loading}
         >
@@ -195,7 +201,7 @@ export default function EditBlogForm({ handleCloseModel1, blogId }: Props) {
         </button>
         <button
           type="submit"
-          className="px-4 bg-blue-400 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
+          className="px-4 adminbg fortext font-bold py-3 rounded-lg transition duration-300"
           disabled={loading}
         >
           {loading ? "Updating..." : "Submit Blog"}
