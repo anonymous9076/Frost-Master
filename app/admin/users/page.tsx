@@ -97,7 +97,7 @@ const ShowUsers = () => {
 
   return (
     <AdminLayout>
-      <div className="h-screen  overflow-y-hidden overflow-x-hidden w-full flex bg-gray-100">
+      <div className="h-screen  overflow-y-hidden overflow-x-hidden w-full flex adminbg">
         {deleteModel ? (
           <DeleteModel
             handleCloseModel={handleCloseModel}
@@ -108,49 +108,49 @@ const ShowUsers = () => {
           ""
         )}
         <Sidebar></Sidebar>
-        <div className="flex-1  h-[100dvh] text-gray-700 ">
-          <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-            Users
-          </div>
-        <div className=" max-w-[90dvw] mx-auto h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex-1 h-[100dvh] adminbg ">
+          <div className="primary  w-full h-[70px] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between"></div>
+          <div className=" max-w-[90dvw] mx-auto h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <div className="px-[2rem] sm:px-[4rem] w-full fortext min-w-[900px] overflow-x-auto  h-[92%] space-y-5 py-[2rem] text-[14px] ">
+              <div className="primary h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
+                <span className="w-full flex   items-start flex-col ">
+                  Search
+                  <input
+                    type="search"
+                    value={searchName}
+                    onChange={(e) => setSeachName(e.target.value)}
+                    placeholder="Search Customer By Name"
+                    className="adminbg outline-none py-1 px-2 w-full border-2 border-gray-50/10 rounded-md  "
+                  ></input>
+                </span>
+              </div>
+              <div className="h-fit max-h-[60dvh] primary rounded-lg overflow-y-auto w-full pt-2 ">
+                {/* Header */}
+                <ul className="m-0 p-0 flex items-center primary fortext py-3 rounded-lg shadow-sm px-[1.5rem]">
+                  <li className="w-[17%]">User ID</li>
+                  <li className="w-[22%]">Name</li>
+                  <li className="w-[30%]">Email Address</li>
+                  <li className="w-[20%]">Registration Date</li>
+                  <li className="w-[11%]">Actions</li>
+                </ul>
 
-          <div className="px-[2rem] sm:px-[4rem] w-full bg-gray-100 min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
-            <div className="bg-white h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
-              <span className="w-full flex  items-start flex-col ">
-                Search
-                <input
-                  type="search"
-                  value={searchName}
-                  onChange={(e) => setSeachName(e.target.value)}
-                  placeholder="Search Customer By Name"
-                  className="bg-gray-100 outline-none py-1 px-2 w-full border-2 border-gray-200 rounded-md  "
-                ></input>
-              </span>
-            </div>
-            <div className=" h-fit  max-h-[60dvh] overflow-y-auto w-full  pt-[2rem]">
-              <ul className=" m-0 p-0 flex items-center  px-[1.5rem]">
-                <li className="w-[17%]">User ID</li>
-                <li className="w-[22%]">Name</li>
-                <li className="w-[30%]">Email Address</li>
-                <li className="w-[20%]">Registration Date</li>
-                <li className="w-[11%]">Actions</li>
-              </ul>
-
-              {customers
-                ? customers.map((item: CustomerData, index: number) => (
+                {/* Records */}
+                {customers && customers.length > 0 ? (
+                  customers.map((item: CustomerData, index: number) => (
                     <ul
-                      className=" my-1 p-0 flex items-center py-3 px-[1.5rem] bg-white rounded-sm shadow-sm  "
+                      className="my-1 p-0 flex items-center py-3 px-[1.5rem] primary fortext rounded-lg shadow-sm"
                       key={index}
                     >
                       <li className="w-[17%]">{index + 1}</li>
-                      <li className="w-[22%] overflow-ellipsis flex h-full gap-1 items-center">
-                        <BsPerson></BsPerson> {item?.userName}
+                      <li className="w-[22%] flex h-full gap-1 items-center overflow-hidden text-ellipsis">
+                        <BsPerson /> {item?.userName}
                       </li>
-                      <li className="w-[30%] overflow-ellipsis">{item?.email}</li>
+                      <li className="w-[30%] overflow-hidden text-ellipsis">
+                        {item?.email}
+                      </li>
                       <li className="w-[20%]">
                         {dateFormate(item?.createdAt)}
                       </li>
-
                       <li className="w-[11%] flex items-center gap-3 cursor-pointer">
                         <span
                           className="text-[16px] text-red-400"
@@ -160,26 +160,31 @@ const ShowUsers = () => {
                             setCustomerId(item?._id);
                           }}
                         >
-                          <FaRegTrashAlt></FaRegTrashAlt>
+                          <FaRegTrashAlt />
                         </span>
                       </li>
                     </ul>
                   ))
-                : ""}
-            </div>
-              <div className="  flex items-center justify-between  w-full">
+                ) : (
+                  <div className="w-full text-center py-5 text-md ">
+                    No Data Found
+                  </div>
+                )}
+              </div>
+
+            {  customers && customers.length > 0 ?<div className="  flex items-center justify-between  w-full">
                 <Pagination
                   totalPages={totalPages}
                   currentPage={currentPage}
                   handleOnChange={handleOnChange}
                   user="admin"
                 ></Pagination>
-              </div>
+              </div>:''}
+            </div>
           </div>
         </div>
-        </div>
       </div>
-     </AdminLayout>
+    </AdminLayout>
   );
 };
 
