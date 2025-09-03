@@ -15,6 +15,7 @@ li{
   color: #35736E;
   background-color: #FFFFFF;
 }
+
 .blue{
   background: #60A5FA;
   color: #FFFFFF;
@@ -28,7 +29,19 @@ li{
   font-weight: 500;
   font-size: 19px;
 }
-
+/* admin colors  */
+.adminbg{
+  background-color: #17153b;
+}
+.primary{
+  background-color: #1e1b4c;
+}
+.forbtn{
+  background-color: #37353E;
+}
+.fortext{
+  color: #d1d1d1;
+}
 
 @theme inline {
   --color-background: var(--background);

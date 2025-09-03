@@ -17,7 +17,7 @@ const Pagination = ({
   const [bgColor, setBgColor] = useState("bg-[#35736E]");
 
   useEffect(() => {
-    setBgColor(user === "admin" ? "bg-[#60A5FA]" : "bg-[#35736E]");
+    setBgColor(user === "admin" ? " bg-[#17153B] text-white " : "bg-[#35736E]");
   }, [user]);
 
   const getPaginationPages = () => {
@@ -50,15 +50,15 @@ const Pagination = ({
 
   return (
     <div className="w-full flex text-[12px] sm:text-[16px] flex-col-reverse sm:flex-row items-start sm:items-center justify-between sm:gap-2 my-3">
-      <div>
+      <div className={`${user==='admin'? 'text-white':''}`}>
         Showing page {currentPage} of {totalPages}
       </div>
-      <div className="flex items-center py-2 sm:gap-1 flex-wrap cursor-pointer">
+      <div className={`flex items-center py-2 sm:gap-1 flex-wrap cursor-pointer ${user==='admin'? 'text-white ':''}`} >
         <button
-          className={`border-2 cursor-pointer border-gray-300 px-3 py-1 rounded-md hover:opacity-80 ${
+          className={`border-2 cursor-pointer border-gray-300 px-3 py-1 rounded-md  ${
             currentPage === 1
-              ? "opacity-50 cursor-not-allowed"
-              : bgColor + " text-white"
+              ? "opacity-50 cursor-not-allowed "
+              : bgColor + " fortext hover:opacity-80"
           }`}
           onClick={() => currentPage > 1 && handleOnChange(currentPage - 1)}
           disabled={currentPage === 1}
@@ -71,11 +71,11 @@ const Pagination = ({
             key={index}
             onClick={() => typeof number === "number" && handleOnChange(number)}
             disabled={number === "..."}
-            className={`px-3 py-1 mx-1 rounded-md ${
+            className={`px-3 py-1 mx-1 rounded-md border border-gray-300 ${
               number === currentPage
-                ? `${bgColor} text-white`
-                : "border border-gray-300"
-            } ${number !== "..." ? "hover:opacity-80" : "cursor-default"}`}
+                ? `${bgColor} fortext opacity-50 cursor-not-allowed`
+                : "hover:opacity-80 "
+            } ${number !== "..." ? "" : "cursor-default"}`}
           >
             {number}
           </button>
@@ -85,7 +85,7 @@ const Pagination = ({
           className={`border-2 border-gray-300 px-3 py-1 rounded-md hover:opacity-80 ${
             currentPage === totalPages
               ? "opacity-50 cursor-not-allowed"
-              : bgColor + " text-white"
+              : bgColor + " fortext"
           }`}
           onClick={() =>
             currentPage < totalPages && handleOnChange(currentPage + 1)
