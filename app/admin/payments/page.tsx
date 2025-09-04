@@ -87,50 +87,35 @@ const ShowPayments = () => {
   }, [filterTransactionId, filterDate, filterStatus, currentPage]);
   return (
     <AdminLayout>
-      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex bg-gray-100">
+      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex adminbg">
         <Sidebar></Sidebar>
         <div className="flex-1  h-[100dvh] text-gray-700 ">
-          <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-            Payments
-            {/* <span className="w-fit h-fit relative">
-            <input
-              type="search"
-              className="outline-none py-1 rounded-md px-2 font-normal border-2 text-[15px] border-gray-300 w-[350px]"
-              placeholder="Search Order ID or Customer Name..."
-            ></input>
-            <span className=" absolute right-3 top-[6px] text-gray-500 ">
-              <IoIosSearch></IoIosSearch>
-            </span>
-          </span> */}
-          </div>
+        
         <div className=" max-w-[90dvw] mx-auto h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
-          <div className="px-[2rem] sm:px-[4rem] w-full bg-gray-100 min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
-            <div className="bg-white h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
+          <div className="px-[2rem] space-y-5 sm:px-[4rem] w-full min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
+            <div className="  w-full rounded-lg justify-end flex items-center gap-3">
               <span className="w-full flex  items-start flex-col ">
-                Search
                 <input
                   type="search"
                   onChange={(e) => setFilterTransactionId(e.target.value)}
                   value={filterTransactionId}
                   placeholder="Search by Transaction ID or Order ID"
-                  className="bg-gray-100 py-1 px-2 w-full border-2 border-gray-200 rounded-md  "
+                  className="forcards py-2 px-5 w-full border-2 border-gray-200 rounded-full  "
                 ></input>
               </span>
               <span className="flex items-start flex-col ">
-                Date
                 <input
                   type="date"
                   value={filterDate}
                   onChange={(e) => setFilterDate(e.target.value)}
-                  className="bg-gray-100 py-1 px-2 w-[160px] border-2 border-gray-200 rounded-md  "
+                  className="forcards py-[8px] px-2 w-[160px] border-2 border-gray-200 rounded-md  "
                 ></input>
               </span>
               <span className="flex items-start flex-col ">
-                Payment Status
                 <select
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="bg-gray-100 py-1 px-2 w-[160px] border-2 border-gray-200 rounded-md  "
+                  className="forcards py-[10px] px-2 w-[160px] border-2 border-gray-200 rounded-md  "
                 >
                   <option value="none">None</option>
                   <option value="Paid">Paid</option>
@@ -139,8 +124,8 @@ const ShowPayments = () => {
                 </select>
               </span>
             </div>
-            <div className=" h-fit max-h-[60dvh] overflow-y-auto w-full  pt-[2rem]">
-              <ul className=" m-0 p-0 flex items-center  px-[1.5rem]">
+            <div className=" h-fit max-h-[60dvh] p-5 overflow-y-auto w-full forcards rounded-xl ">
+              <ul className=" m-0 p-0 flex items-center bg-gray-50  py-3  rounded-lg  px-[1.5rem]">
                 <li className="w-[19%]">Transaction ID</li>
                 <li className="w-[22%]">Payment Method</li>
                 <li className="w-[18%]">Status</li>
@@ -175,19 +160,19 @@ const ShowPayments = () => {
                       <li className="w-[15%]">${item?.totalAmount}</li>
                       <li className="w-[11%] flex items-center gap-3">
                         <span
-                          className="text-[18px] text-blue-400"
+                          className="text-[18px] text-[#35736E]"
                           title="view"
                         >
                           {/* <LuEye></LuEye> */}
                         </span>
                         <span
-                          className="text-[16px] text-blue-400"
+                          className="text-[16px] text-[#35736E]"
                           title="edit"
                         >
                           {/* <FiEdit></FiEdit> */}
                         </span>
                         <span
-                          className="text-[16px] text-blue-400"
+                          className="text-[16px] text-[#35736E]"
                           title="reload"
                         >
                           <IoReload></IoReload>
@@ -195,7 +180,9 @@ const ShowPayments = () => {
                       </li>
                     </ul>
                   ))
-                : ""}
+                : <div className="w-full text-center py-5 text-xl">
+                      No Date Found
+                    </div>}
             </div>
               <div className="  flex items-center justify-between  w-full">
                 <Pagination

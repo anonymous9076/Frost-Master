@@ -62,13 +62,12 @@ const Proforma = () => {
     setProformaData(data);
   }
 
-
   const handleCloseModel = () => {
     setShowModel(false);
   };
   async function deleteProformaData() {
     const res = await deleteProforma(proformaId);
-    console.log(res)
+    console.log(res);
     toast.success("data deleted successfully");
     setShowModel(false);
     showProforma();
@@ -79,7 +78,7 @@ const Proforma = () => {
   }, []);
 
   return (
-    <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex bg-gray-100">
+    <div className="h-screen overflow-y-hidden fortext overflow-x-hidden w-full flex adminbg">
       <Sidebar></Sidebar>
       {showModel && (
         <DeleteModel
@@ -89,10 +88,9 @@ const Proforma = () => {
         ></DeleteModel>
       )}
       <div className="flex-1 h-[100dvh] text-gray-700 ">
-        <div className="bg-white w-full h-[8%] sm:px-[4rem] px-[2rem] flex items-center text-[20px] font-bold justify-between">
-          Proforma Invoice
+        <div className=" w-full h-[70px]  sm:px-[4rem] px-[2rem] flex items-center justify-end text-[20px] font-bold ">
           <span
-            className="px-4 py-2 rounded-md bg-blue-400 whitespace-nowrap text-white text-[16px] font-normal hover:shadow-lg cursor-pointer"
+            className="px-4 py-2  forbtn rounded-md  whitespace-nowrap  text-[16px] font-normal hover:shadow-lg cursor-pointer"
             onClick={() => setShowModel1((curr) => !curr)}
           >
             {showModel1 ? "+ New Proforma" : "Back"}
@@ -100,30 +98,28 @@ const Proforma = () => {
         </div>
         <div className=" max-w-[90dvw] mx-auto  h-full  overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {showModel1 ? (
-            <div className="px-[2rem] sm:px-[4rem]  w-full  bg-gray-100 min-w-[900px] overflow-x-auto   h-[92%] py-[2rem] text-[14px] ">
-              <div className="bg-white h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
-                <span className="w-full flex  items-start flex-col ">
-                  Search
+            <div className="px-[2rem] sm:px-[4rem] w-full space-y-5  min-w-[900px] overflow-x-auto  h-[92%]  text-[14px] ">
+              <div className=" h-fit w-full rounded-lg  flex items-center justify-end gap-3">
+                <span className=" flex w-[40%] min-w-[180px]  items-start flex-col ">
                   <input
                     type="search"
                     onChange={(e) => setFilterTransactionId(e.target.value)}
                     value={filterTransactionId}
                     placeholder="Search by Proforma Name"
-                    className="bg-gray-100 py-1 px-2 w-full border-2 border-gray-200 rounded-md  "
+                    className=" py-2 forcards px-5 w-full border-2 border-gray-200 rounded-full  "
                   ></input>
                 </span>
                 <span className="flex items-start flex-col ">
-                  Date
                   <input
                     type="date"
                     value={filterDate}
                     onChange={(e) => setFilterDate(e.target.value)}
-                    className="bg-gray-100 py-1 px-2 w-full  md:w-[160px] border-2 border-gray-200 rounded-md  "
+                    className=" forcards py-[8px] px-2 w-full  md:w-[160px] border-2 border-gray-200 rounded-md  "
                   ></input>
                 </span>
               </div>
-              <div className=" h-fit max-h-[60dvh] overflow-y-auto w-full  pt-[2rem]">
-                <ul className=" m-0 p-0 flex items-center  px-[1.5rem]">
+              <div className=" h-fit w-full max-h-[60dvh]  p-5 forcards rounded-xl overflow-y-auto ">
+                <ul className=" m-0 p-0 flex items-center fordarktext font-bold bg-gray-50  py-3  rounded-lg   px-[1.5rem]">
                   <li className="w-[25%]">Buyer Name</li>
                   <li className="w-[25%]">Invoice Number</li>
                   <li className="w-[20%]">Total Value</li>
@@ -135,7 +131,7 @@ const Proforma = () => {
                   ? proformaData?.map(
                       (item: ProformaInterface, index: number) => (
                         <ul
-                          className=" my-1 p-0 flex items-center py-3 px-[1.5rem] bg-white rounded-sm shadow-sm  "
+                          className=" my-1 p-0 flex items-center py-3 px-[1.5rem]  rounded-sm shadow-sm  "
                           key={index}
                         >
                           <li className="w-[25%] ">
@@ -154,7 +150,7 @@ const Proforma = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               title="View"
-                              className="text-[18px] text-blue-400"
+                              className="text-[18px] text-[#35736E]"
                             >
                               <LuEye></LuEye>
                             </a>
@@ -163,12 +159,12 @@ const Proforma = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               title="Download"
-                              className="text-[20px] text-blue-400"
+                              className="text-[20px] text-[#35736E]"
                             >
                               <MdOutlineFileDownload></MdOutlineFileDownload>
                             </a>
                             <span
-                              className="text-[20px] text-blue-400 cursor-pointer"
+                              className="text-[20px] text-[#35736E] cursor-pointer"
                               title="delete"
                               onClick={() => {
                                 setShowModel(true);
@@ -178,7 +174,7 @@ const Proforma = () => {
                               <MdDelete></MdDelete>
                             </span>
                             {/* <span
-                        className="text-[16px] text-blue-400"
+                        className="text-[16px] text-[#35736E]"
                         title="reload"
                       >
                         <IoReload></IoReload>

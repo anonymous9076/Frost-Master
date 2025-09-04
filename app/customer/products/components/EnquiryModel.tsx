@@ -87,7 +87,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               value={formData.fullName}
               onChange={handleChange}
               required
-              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             />
           </div>
 
@@ -101,7 +101,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               value={formData.emailAddress}
               onChange={handleChange}
               required
-              className="w-full p-2  border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2  border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             />
           </div>
 
@@ -114,7 +114,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               name="phoneNumber"
               value={formData.phoneNumber}
               onChange={handleChange}
-              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             />
           </div>
 
@@ -126,7 +126,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               value={formData.subject}
               onChange={handleChange}
               required
-              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             />
           </div>
 
@@ -140,7 +140,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               onChange={handleChange}
               required
               rows={4}
-              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             />
           </div>
 
@@ -153,7 +153,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               value={formData.enquiryType}
               onChange={handleChange}
               required
-              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             >
               <option value="General">General</option>
               <option value="Support">Support</option>
@@ -171,7 +171,7 @@ const EnquiryModel = ({ data }: { data: EnquiryPropField }) => {
               value={formData.preferredContactMethod}
               onChange={handleChange}
               required
-              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-300"
+              className="w-full p-2 border rounded-lg border-gray-400 focus:outline-none focus:ring-2 focus:ring-[#35736E] transition duration-300"
             >
               <option value="Email">Email</option>
               <option value="Phone">Phone</option>

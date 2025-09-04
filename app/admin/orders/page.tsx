@@ -87,17 +87,15 @@ const ShowOrders = () => {
 
   return (
     <AdminLayout>
-      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex bg-gray-100">
+      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex adminbg">
         <Sidebar></Sidebar>
         <div className="flex-1  h-[100dvh] text-gray-700 ">
-          <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-            Orders
-          </div>
+          
         <div className=" max-w-[90dvw] mx-auto  h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
           {openModel ? (
-            <div className="px-[2rem] sm:px-[4rem] w-full bg-gray-100 min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
-              <div className="bg-white h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
+            <div className="px-[2rem] sm:px-[4rem] w-full space-y-5  min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
+              <div className=" h-fit w-full rounded-lg  flex items-center justify-end gap-3">
                 {/* <span className="w-full flex  items-start flex-col ">
                 Search
                 <input
@@ -107,12 +105,11 @@ const ShowOrders = () => {
                 ></input>
               </span> */}
                 <span className="flex items-start flex-col ">
-                  Date Range
                   <select
                     onChange={(e) => setDateRange(e.target.value)}
-                    className="bg-gray-100 py-1 px-2 w-[160px] border-2 border-gray-200 rounded-md  "
+                    className="forcards py-2 px-2 w-[170px] border-2 border-gray-200 rounded-lg  "
                   >
-                    <option value="none">None</option>
+                    <option value="none">Date</option>
                     <option value="today">Today</option>
                     <option value="lastWeek">Last Week</option>
                     <option value="lastMonth">Last Month</option>
@@ -120,12 +117,11 @@ const ShowOrders = () => {
                   </select>
                 </span>
                 <span className="flex items-start flex-col ">
-                  Order Status
                   <select
                     onChange={(e) => setStatus(e.target.value)}
-                    className="bg-gray-100 py-1 px-2 w-[160px] border-2 border-gray-200 rounded-md  "
+                    className="forcards py-2 px-2 w-[170px] border-2 border-gray-200 rounded-lg  "
                   >
-                    <option value="none">None</option>
+                    <option value="none">Status</option>
                     <option value="Processing">Processing</option>
                     <option value="Shipped">Shipped</option>
                     <option value="Delivered">Delivered</option>
@@ -143,8 +139,8 @@ const ShowOrders = () => {
                 </select>
               </span> */}
               </div>
-              <div className=" h-fit w-full max-h-[60dvh] overflow-y-auto  pt-[2rem]">
-                <ul className=" m-0 p-0 flex items-center  px-[1.5rem]">
+              <div className=" h-fit w-full max-h-[60dvh]  p-5 forcards rounded-xl overflow-y-auto ">
+                <ul className=" m-0 p-0 flex items-center bg-gray-50  py-3  rounded-lg   px-[1.5rem]">
                   <li className="w-[15%]">OrderId</li>
                   <li className="w-[28%]">Product Name</li>
                   <li className="w-[15%]">Order Date</li>
@@ -180,14 +176,17 @@ const ShowOrders = () => {
                         <li className="w-[11%] flex items-center gap-3">
                           <span
                             onClick={() => setOpenModel(false)}
-                            className="text-[16px] text-blue-400"
+                            className="text-[16px] text-[#35736E]"
                           >
                             <FiEdit></FiEdit>
                           </span>
                         </li>
                       </ul>
                     ))
-                  : ""}
+                  : 
+                     <div className="w-full text-center py-5 text-xl">
+                      No Date Found
+                    </div>}
               </div>
                 <div className="  flex items-center justify-between  w-full">
                   <Pagination

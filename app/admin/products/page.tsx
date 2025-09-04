@@ -119,7 +119,7 @@ const ProductManagement = () => {
   }, [currentPage, debouncedData, productCategory]);
   return (
     <AdminLayout>
-      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex fortext relative">
+      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full adminbg flex fortext relative">
         {showModel ? (
           <DeleteModel
             handleCloseModel={handleCloseModel}
@@ -150,32 +150,30 @@ const ProductManagement = () => {
         )}
         <Sidebar></Sidebar>
         <div className="flex-1  h-[100dvh] text-gray-700 ">
-          <div className="primary w-full h-[70px] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-end">
+          <div className=" w-full h-[70px] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-end">
             <span
-              className="px-3 py-1 rounded-md  adminbg fortext text-[16px] font-normal hover:shadow-lg cursor-pointer"
+              className="px-3 py-2 rounded-md  forbtn  text-[16px] font-normal hover:shadow-lg cursor-pointer"
               onClick={() => setShowModel1((prev) => !prev)}
             >
               + New Product
             </span>
           </div>
           <div className=" max-w-[90dvw] mx-auto h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            <div className="px-[2rem] sm:px-[4rem] w-full adminbg space-y-5  min-w-[900px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
-              <div className="primary h-[5rem]  w-full rounded-lg px-[1.5rem] fortext flex items-center gap-3">
-                <span className="w-full flex  items-start flex-col  ">
-                  Search
+            <div className="px-[2rem] sm:px-[4rem] w-full adminbg space-y-5  min-w-[900px] overflow-x-auto  h-[92%]  text-[14px] ">
+              <div className=" h-fit w-full rounded-lg  fortext flex items-center justify-end gap-3">
+                <span className=" flex  items-start flex-col  ">
                   <input
                     type="search"
                     value={searchProduct}
                     onChange={(e) => setSearchProduct(e.target.value)}
                     placeholder="Search by Product Name"
-                    className="adminbg fortext py-1 px-2 w-full border-2 border-gray-50/10 rounded-md  "
+                    className="forcards fortext py-2 px-5 w-[300px] md:w-[500px]  border-2  border-gray-50/10 rounded-full  "
                   ></input>
                 </span>
-                <span className="flex items-start flex-col ">
-                  Category
+                <span className="flex  items-start flex-col ">
                   <select
                     onChange={(e) => setProductCategory(e.target.value)}
-                    className="adminbg py-1 px-2 w-[160px] border-2 border-gray-50/10 rounded-md  "
+                    className="forcards py-[8px] fortext px-2 w-[160px] border-2 border-gray-50/10 rounded-md  "
                   >
                     <option value="none">None</option>
                     {productsCategory?.map((item, index) => (
@@ -186,9 +184,9 @@ const ProductManagement = () => {
                   </select>
                 </span>
               </div>
-              <div className="h-fit max-h-[60dvh]  primary rounded-lg overflow-y-auto w-full">
+              <div className="h-fit max-h-[60dvh] p-5   forcards rounded-lg overflow-y-auto w-full">
                 {/* Header */}
-                <ul className="mx-0 p-0 flex items-center primary2 fortext py-3 rounded-lg shadow-sm px-[1.5rem]">
+                <ul className="mx-0 p-0 flex items-center font-bold fordarktext bg-gray-50 py-3 rounded-lg shadow-sm px-[1.5rem]">
                   <li className="w-[35%]">Product Name</li>
                   <li className="w-[25%]">Category</li>
                   <li className="w-[16%]">Price</li>
@@ -201,7 +199,7 @@ const ProductManagement = () => {
                   products.map((item: productsData, index: number) => (
                     <ul
                       key={index}
-                      className="my-1 p-0 flex items-center py-3 px-[1.5rem] primary2 fortext rounded-lg shadow-sm"
+                      className="my-1 p-0 flex items-center py-3 px-[1.5rem]  fortext rounded-lg shadow-sm"
                     >
                       <li className="w-[35%] line-clamp-1 pr-2">
                         {item?.productTitle}

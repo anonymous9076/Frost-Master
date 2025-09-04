@@ -332,9 +332,9 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
           ></DeleteModel>
         )}
         {addModelOpen ? (
-          <div className="absolute z-50 h-full w-full fortext bg-black/10 flex items-center justify-center top-0 left-0">
-            <div className="h-fit rounded-lg w-[400px] primary  shadow-sm shadow-gray-400 p-3">
-              <div className="text-xl font-bold  w-full text-center">
+          <div className="absolute z-50 h-full w-full fordarktext bg-black/10 flex items-center justify-center top-0 left-0">
+            <div className="h-fit rounded-lg w-[400px]   shadow-sm shadow-gray-400 p-3">
+              <div className="text-xl font-bold fordark  w-full text-center">
                 Add New {addNewCats}
               </div>
               <input
@@ -365,7 +365,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
         ) : (
           ""
         )}
-        <div className="text-2xl font-bold fortext w-full  mt-4 mb-6  text-center">
+        <div className="text-2xl font-bold fordarktext w-full  mt-4 mb-6  text-center">
           Add New Product
         </div>
         {dataUploaded ? (
@@ -653,13 +653,13 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className=" flex flex-col overflow-y-auto px-7 fortext gap-4 h-[90%]"
+            className=" flex flex-col overflow-y-auto px-7 fordarktext gap-4 h-[90%]"
           >
             {/* Product Title */}
-            <h2 className="text-[25px] fortext font-bold">Product Details</h2>
+            <h2 className="text-[25px]  font-bold">Product Details</h2>
 
             <div>
-              <label className="block fortext font-medium ">
+              <label className="block  font-medium ">
                 Product Title
               </label>
               <input
@@ -668,20 +668,20 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 value={formData.productTitle}
                 onChange={handleChange}
                 required
-                className="w-full p-2 border border-gray-50/10 rounded-lg  focus:outline-none focus:ring-2 "
+                className="w-full p-2 border border-gray-50/10 forcards  rounded-lg  focus:outline-none focus:ring-2 "
               />
             </div>
 
             {/* Price */}
             <div>
-              <label className="block fortext font-medium ">Price</label>
+              <label className="block  font-medium ">Price</label>
               <input
                 type="number"
                 name="price"
                 value={formData.price}
                 onChange={handleChange}
                 required
-                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
+                className="w-full p-2 border rounded-lg forcards border-gray-50/10 focus:outline-none focus:ring-2 "
               />
             </div>
 
@@ -689,7 +689,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
               {/* Category */}
 
               <div className="w-full">
-                <label className="flex justify-between items-center fortext font-medium">
+                <label className="flex justify-between items-center  font-medium">
                   Category
                 </label>
                 <SubCategoryDropdown
@@ -708,7 +708,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
 
               {/* subcategories */}
               <div className="w-full">
-                <label className=" justify-between items-center fortext flex font-medium">
+                <label className=" justify-between items-center  flex font-medium">
                   Sub-Category
                 </label>
                 <SubCategoryDropdown
@@ -727,7 +727,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
 
               {/* Material */}
               <div className="w-full">
-                <label className="block fortext font-medium ">
+                <label className="block  font-medium ">
                   Material
                 </label>
                 <select
@@ -735,7 +735,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                   value={formData.material}
                   onChange={handleChange}
                   required
-                  className="w-full p-[10px] border primary rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
+                  className="w-full p-[10px] border forcards rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
                 >
                   {materials.map((material) => (
                     <option key={material} value={material}>
@@ -779,7 +779,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
             </div> */}
             {/* Product Description */}
             <div className="">
-              <label className="block fortext font-medium ">
+              <label className="block  font-medium ">
                 Product Description
               </label>
               <textarea
@@ -789,7 +789,7 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
                 placeholder="write someting "
                 required
                 rows={4}
-                className="w-full p-2 border rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
+                className="w-full p-2 border forcards rounded-lg border-gray-50/10 focus:outline-none focus:ring-2 "
               />
             </div>
 
@@ -797,14 +797,14 @@ const ProductForm = ({ handleCloseModel }: productProps) => {
             <div className="w-full h-fit mt-3 flex justify-end space-x-3">
               <button
                 type="submit"
-                className="px-4  fortext border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
+                className="px-4  fortext border border-gray-400 font-bold py-3 rounded-lg transition duration-300"
                 onClick={handleCloseModel}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 bg-[#35736E] hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
+                className="px-4 forbtn font-bold py-3 rounded-lg transition duration-300"
               >
                 Submit Form
               </button>

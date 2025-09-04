@@ -220,7 +220,7 @@ const InvoiceForm = () => {
       {/* Invoice Details */}
       <div
         onClick={() => setInvoice((curr) => !curr)}
-        className="w-full select-none flex border-b items-center px-[0.5rem] p-2  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full select-none flex border-b items-center px-[0.5rem] p-2  rounded-md justify-between hover:bg-[#454545] hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Invoice Details</h2>
         <FaAngleDown></FaAngleDown>
@@ -228,7 +228,7 @@ const InvoiceForm = () => {
       {invoice ? (
         <>
           <div className="w-full">
-            <label className="block text-gray-600  font-medium">
+            <label className="block fordarktext  font-medium">
               Invoice Number
             </label>
             <input
@@ -237,18 +237,18 @@ const InvoiceForm = () => {
               value={formData.invoiceNumber}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
 
           {/* <div className="w-full">
-        <label className="block text-gray-600 font-medium">Issue Date</label>
+        <label className="block fordarktext font-medium">Issue Date</label>
         <input
           type="date"
           name="issueDate"
           value={formData.issueDate}
           onChange={handleChange}
-          className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
         />
       </div> */}
         </>
@@ -258,7 +258,7 @@ const InvoiceForm = () => {
       {/* Buyer Details */}
       <div
         onClick={() => setBuyer((curr) => !curr)}
-        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-[#454545] hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Buyer Details</h2>
         <FaAngleDown></FaAngleDown>
@@ -266,7 +266,7 @@ const InvoiceForm = () => {
       {buyer ? (
         <>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Buyer Name
             </label>
             <input
@@ -275,11 +275,11 @@ const InvoiceForm = () => {
               value={formData.buyer_name}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Buyer Address
             </label>
             <input
@@ -288,11 +288,11 @@ const InvoiceForm = () => {
               value={formData.buyer_address}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Buyer GSTIN
             </label>
             <input
@@ -300,11 +300,11 @@ const InvoiceForm = () => {
               name="buyer_gstin"
               value={formData.buyer_gstin}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Buyer State Name
             </label>
             <input
@@ -313,11 +313,11 @@ const InvoiceForm = () => {
               value={formData.buyer_state_name}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Buyer State Code
             </label>
             <input
@@ -326,7 +326,7 @@ const InvoiceForm = () => {
               value={formData.buyer_state_code}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
         </>
@@ -336,7 +336,7 @@ const InvoiceForm = () => {
       {/* Consignee Details */}
       <div
         onClick={() => setConsignee((curr) => !curr)}
-        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-[#454545] hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Consignee Details</h2>
         <FaAngleDown></FaAngleDown>
@@ -344,7 +344,7 @@ const InvoiceForm = () => {
       {consignee ? (
         <>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Consignee Name
             </label>
             <input
@@ -353,11 +353,11 @@ const InvoiceForm = () => {
               value={formData.consignee_name}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Consignee Address
             </label>
             <input
@@ -366,11 +366,11 @@ const InvoiceForm = () => {
               value={formData.consignee_address}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Consignee GSTIN
             </label>
             <input
@@ -378,11 +378,11 @@ const InvoiceForm = () => {
               name="consignee_gstin"
               value={formData.consignee_gstin}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Consignee State Name
             </label>
             <input
@@ -391,11 +391,11 @@ const InvoiceForm = () => {
               value={formData.consignee_state_name}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Consignee State Code
             </label>
             <input
@@ -404,7 +404,7 @@ const InvoiceForm = () => {
               value={formData.consignee_state_code}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
         </>
@@ -414,7 +414,7 @@ const InvoiceForm = () => {
       {/* Shipping & Order Info */}
       <div
         onClick={() => setShipping((curr) => !curr)}
-        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-[#454545] hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Shipping & Order Info</h2>
         <FaAngleDown></FaAngleDown>
@@ -422,7 +422,7 @@ const InvoiceForm = () => {
       {shipping ? (
         <>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Delivery Note
             </label>
             <input
@@ -430,11 +430,11 @@ const InvoiceForm = () => {
               name="delivery_note"
               value={formData.delivery_note}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Reference No
             </label>
             <input
@@ -442,7 +442,7 @@ const InvoiceForm = () => {
               name="reference_no"
               value={formData.reference_no}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
         </>
@@ -452,7 +452,7 @@ const InvoiceForm = () => {
       {/* Shipping & Order Info */}
       <div
         onClick={() => setProducts((curr) => !curr)}
-        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-[#454545] hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Products</h2>
         <FaAngleDown></FaAngleDown>
@@ -460,13 +460,13 @@ const InvoiceForm = () => {
       {product ? (
         <>
           <div className="">
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Select Products
             </label>
             <select
               name="products"
               onChange={handleChange}
-              className="w-full  p-2 bg-white border  border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full  p-2 bg-white border  border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             >
               <option value="">Select a Product</option>
               {deliveryNotes?.map((note: ProductData, index) => (
@@ -489,7 +489,7 @@ const InvoiceForm = () => {
               return (
                 <p
                   key={index}
-                  className="relative w-full p-2 bg-white border my-1 border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  className="relative w-full p-2 bg-white border my-1 border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
                 >
                   {product?.productTitle || "Unknown Product"}
                   <span
@@ -503,7 +503,7 @@ const InvoiceForm = () => {
             })}
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Buyers Order No.
             </label>
             <input
@@ -511,11 +511,11 @@ const InvoiceForm = () => {
               name="buyer_order_no"
               value={formData.buyer_order_no}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 fortext focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Dispatch Doc No.
             </label>
             <input
@@ -523,11 +523,11 @@ const InvoiceForm = () => {
               name="dispatch_doc_no"
               value={formData.dispatch_doc_no}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Dispatch Through
             </label>
             <input
@@ -535,11 +535,11 @@ const InvoiceForm = () => {
               name="dispatched_through"
               value={formData.dispatched_through}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Terms Of Delivery
             </label>
             <input
@@ -547,11 +547,11 @@ const InvoiceForm = () => {
               name="terms_of_delivery"
               value={formData.terms_of_delivery}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Payment Mode
             </label>
             <input
@@ -559,11 +559,11 @@ const InvoiceForm = () => {
               name="mode_payment"
               value={formData.mode_payment}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Delivery Note Date
             </label>
             <input
@@ -571,11 +571,11 @@ const InvoiceForm = () => {
               name="delivery_note_date"
               value={formData.delivery_note_date}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Destination
             </label>
             <input
@@ -583,7 +583,7 @@ const InvoiceForm = () => {
               name="destination"
               value={formData.destination}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
         </>
@@ -593,7 +593,7 @@ const InvoiceForm = () => {
       {/* Totals */}
       <div
         onClick={() => setTotal((curr) => !curr)}
-        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full flex select-none items-center border-b px-[0.5rem] p-2  rounded-md justify-between hover:bg-[#454545]  hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Tax</h2>
         <FaAngleDown></FaAngleDown>
@@ -601,9 +601,9 @@ const InvoiceForm = () => {
       {total ? (
         <>
           <div>
-            <label className="block text-gray-600 font-medium">Tax Type</label>
+            <label className="block fordarktext font-medium">Tax Type</label>
             <select
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
               name="tax_type"
               id="tax_type"
               value={formData.tax_type}
@@ -617,7 +617,7 @@ const InvoiceForm = () => {
             </select>
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Tax Percentage
             </label>
             <input
@@ -626,7 +626,7 @@ const InvoiceForm = () => {
               value={formData.tax_percentage}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 "
             />
           </div>
         </>
@@ -636,7 +636,7 @@ const InvoiceForm = () => {
       {/* Bank Details
       <div
         onClick={() => setBank((curr) => !curr)}
-        className="w-full flex select-none items-center px-[0.5rem] p-2 border-b  rounded-md justify-between hover:bg-blue-400 hover:text-white"
+        className="w-full flex select-none items-center px-[0.5rem] p-2 border-b  rounded-md justify-between hover: bg-[#454545] hover:text-white"
       >
         <h2 className="text-lg font-semibold ">Bank Details</h2>
         <FaAngleDown></FaAngleDown>
@@ -644,7 +644,7 @@ const InvoiceForm = () => {
       {Bank ? (
         <>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Account Holder
             </label>
             <input
@@ -653,22 +653,22 @@ const InvoiceForm = () => {
               value={formData.account_holder}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">Bank Name</label>
+            <label className="block fordarktext font-medium">Bank Name</label>
             <input
               type="text"
               name="bank_name"
               value={formData.bank_name}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">
+            <label className="block fordarktext font-medium">
               Account Number
             </label>
             <input
@@ -677,27 +677,27 @@ const InvoiceForm = () => {
               value={formData.account_number}
               onChange={handleChange}
               required
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">Branch</label>
+            <label className="block fordarktext font-medium">Branch</label>
             <input
               type="text"
               name="branch"
               value={formData.branch}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
           <div>
-            <label className="block text-gray-600 font-medium">IFSC Code</label>
+            <label className="block fordarktext font-medium">IFSC Code</label>
             <input
               type="text"
               name="ifsc_code"
               value={formData.ifsc_code}
               onChange={handleChange}
-              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full p-2 bg-white border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#454545]"
             />
           </div>
         </>
@@ -705,7 +705,7 @@ const InvoiceForm = () => {
         ""
       )} */}
       <div>
-        <button className="bg-blue-400 text-white px-8 rounded-md py-3 ">
+        <button className="forbtn px-8 rounded-md py-3 ">
           Submit
         </button>
       </div>

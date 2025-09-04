@@ -236,7 +236,7 @@ const ProductManagement = () => {
   }, [sortBy, currentPage]);
   return (
     <AdminLayout>
-      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex bg-gray-100 relative">
+      <div className="h-screen overflow-y-hidden overflow-x-hidden w-full flex secondary2 adminbg relative">
         {showModel ? (
           <DeleteModel
             handleCloseModel={handleCloseModel}
@@ -267,8 +267,8 @@ const ProductManagement = () => {
         )}
 
         {editModel && (
-          <div className="absolute flex items-center justify-center h-full w-full top-0 left-0 bg-[#00000080]">
-            <div className="h-[200px] min-w-[300px] w-[30%] bg-white rounded-lg shadow-lg p-[1rem] px-[2rem] text-gray-600 flex items-start justify-evenly flex-col">
+          <div className="absolute flex items-center justify-center h-full w-full top-0 left-0 ">
+            <div className="h-[200px] min-w-[300px] w-[30%]  rounded-lg shadow-lg p-[1rem] px-[2rem] flex items-start justify-evenly flex-col">
               <div className="w-full mb-4">
                 <label className="block mb-1 font-medium">Change Status</label>
                 <select
@@ -302,36 +302,15 @@ const ProductManagement = () => {
         )}
 
         <Sidebar></Sidebar>
-        <div className="flex-1  h-[100dvh]  text-gray-700 ">
-          <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-            Customer Enquiry
-            {/* <span className="w-fit h-fit relative">
-    <div className="h-screen  w-full flex bg-gray-100 relative">
-      {showModel?<DeleteModel handleCloseModel={handleCloseModel} category={'Product'}></DeleteModel>:''}
-      {showModel1?<AddProductForm handleCloseModel={handleCloseAddProductModel}></AddProductForm>:''}
-      {showModel2?<EditProductForm handleCloseModel={handleCloseEditProductModel} title='Enquiry' fields={enquires.enquiryFields} data={enquires.enquiryData} onsubmit={handleUpdateForm} ></EditProductForm>:''}
-      <Sidebar ></Sidebar>
-      <div className="flex-1 h-full text-gray-700 ">
-        <div className="bg-white w-full h-[8%] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between">
-          Customer Enquiry
-          {/* <span className="w-fit h-fit relative">
-            <input
-              type="search"
-              className="outline-none py-1 rounded-md px-2 font-normal border-2 text-[15px] border-gray-300 w-[350px]"
-              placeholder="Search Order ID or Customer Name..."
-            ></input>
-            <span className=" absolute right-3 top-[6px] text-gray-500 ">
-              <IoIosSearch></IoIosSearch>
-            </span>
-          </span> */}
-          </div>
+        <div className="flex-1  h-[100dvh]  fortext ">
+        
           <div className=" max-w-[90dvw]  h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            <div className="px-[2rem] sm:px-[4rem] w-full bg-gray-100 min-w-[1200px] overflow-x-auto  h-[92%] py-[2rem] text-[14px] ">
+            <div className="px-[2rem] sm:px-[4rem] w-full  min-w-[1200px] overflow-x-auto  h-[100%] py-[2rem] text-[14px] ">
               <div className="  w-full  grid pb-[1rem] grid-cols-4  place-items-center gap-5">
                 {dataArray.map((item, index) => (
                   <span
                     key={index}
-                    className="w-full min-w-[250px] h-[100px] p-2 flex gap-3 items-center bg-white shadow-sm rounded-lg"
+                    className="w-full min-w-[250px] h-[100px] p-2 flex gap-3 items-center forcards   shadow-sm rounded-lg"
                   >
                     <span
                       className={`w-[30%] h-full flex items-center justify-end`}
@@ -363,7 +342,7 @@ const ProductManagement = () => {
                   <PolarChart dataValues={dataArray}></PolarChart>
                 </div>
               </div>
-              <div className="bg-white h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
+              <div className=" h-[5rem] w-full rounded-lg justify-end  flex items-center gap-3">
                 {/* <span className="w-full flex  items-start flex-col ">
                 Search
                 <input
@@ -379,11 +358,11 @@ const ProductManagement = () => {
                 </select>
               </span> */}
 
-                <span className="flex items-start flex-col outline-none">
-                  Sort By
+                <span className="flex  items-start flex-col  outline-none">
+             
                   <select
                     onChange={(e) => setsortBy(e.target.value)}
-                    className="bg-gray-100 outline-none py-1 px-2 w-[160px] border-2 border-gray-200 rounded-md  "
+                    className="forcards outline-none py-2 px-2 w-[180px] border-2 border-gray-200 rounded-lg  "
                   >
                     <option value="none">All</option>
                     <option value="resolved">Resolved</option>
@@ -404,8 +383,8 @@ const ProductManagement = () => {
                   </select>
                 </span> */}
               </div>
-              <div className=" h-fit w-full max-h-[60dvh] overflow-y-auto pt-[2rem]">
-                <ul className=" m-0 p-0 flex items-center  px-[1.5rem]">
+                 <div className=" h-fit w-full max-h-[60dvh]  p-5 forcards rounded-xl overflow-y-auto ">
+                <ul className=" m-0 p-0 flex items-center font-bold bg-gray-50  py-3 fordarktext  rounded-lg   px-[1.5rem]">
                   <li className="w-[15%]">Customer</li>
                   <li className="w-[16%]">Email</li>
                   <li className="w-[28%]">Phone </li>
@@ -417,7 +396,7 @@ const ProductManagement = () => {
                 {enquiries
                   ? enquiries.map((item: EnquiryTypes, index: number) => (
                       <ul
-                        className=" my-1 p-0 flex items-center py-3 px-[1.5rem] bg-white rounded-sm shadow-sm  "
+                        className=" my-1 p-0 flex items-center py-2 px-[1.5rem]  rounded-lg shadow-sm  "
                         key={index}
                       >
                         <li className="w-[15%]  whitespace-nowrap overflow-hidden">
@@ -441,7 +420,7 @@ const ProductManagement = () => {
                         </li>
                         <li className="w-[11%] flex items-center gap-3">
                           <span
-                            className="text-[16px] text-blue-400"
+                            className="text-[16px] text-[#35736E]"
                             title="edit"
                             onClick={() => {
                               setEditModel(true);
@@ -464,7 +443,9 @@ const ProductManagement = () => {
                         </li>
                       </ul>
                     ))
-                  : ""}
+                  : <div className="w-full text-center py-5 text-xl">
+                      No Date Found
+                    </div>}
               </div>
               <div className="  flex items-center justify-between  w-full">
                 <Pagination

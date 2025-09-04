@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const axiosInstance = axios.create({
   withCredentials: true,
-  baseURL: "http://13.127.161.91/api",
+  baseURL: "http://13.203.224.31/api/api",
   // baseURL: "http://localhost:4021/api",
 
 });

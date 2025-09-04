@@ -97,7 +97,7 @@ const ShowUsers = () => {
 
   return (
     <AdminLayout>
-      <div className="h-screen  overflow-y-hidden overflow-x-hidden w-full flex adminbg">
+      <div className="h-screen  overflow-y-hidden overflow-x-hidden w-full flex ">
         {deleteModel ? (
           <DeleteModel
             handleCloseModel={handleCloseModel}
@@ -109,24 +109,22 @@ const ShowUsers = () => {
         )}
         <Sidebar></Sidebar>
         <div className="flex-1 h-[100dvh] adminbg ">
-          <div className="primary  w-full h-[70px] px-[2rem] sm:px-[4rem] flex items-center text-[20px] font-bold justify-between"></div>
           <div className=" max-w-[90dvw] mx-auto h-full overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             <div className="px-[2rem] sm:px-[4rem] w-full fortext min-w-[900px] overflow-x-auto  h-[92%] space-y-5 py-[2rem] text-[14px] ">
-              <div className="primary h-[5rem] w-full rounded-lg px-[1.5rem] flex items-center gap-3">
-                <span className="w-full flex   items-start flex-col ">
-                  Search
+              <div className=" h-fit w-full rounded-lg  flex items-center justify-end gap-3">
+                <span className="w-[40%] min-w-[300px]  flex  items-start flex-col ">
                   <input
                     type="search"
                     value={searchName}
                     onChange={(e) => setSeachName(e.target.value)}
                     placeholder="Search Customer By Name"
-                    className="adminbg outline-none py-1 px-2 w-full border-2 border-gray-50/10 rounded-md  "
+                    className="adminbg outline-none py-2 px-6 w-full forcards border-2 border-gray-50 rounded-full  "
                   ></input>
                 </span>
               </div>
-              <div className="h-fit max-h-[60dvh] primary rounded-lg overflow-y-auto w-full pt-2 ">
+              <div className="h-fit max-h-[60dvh] forcards p-5 rounded-xl overflow-y-auto w-full  ">
                 {/* Header */}
-                <ul className="m-0 p-0 flex items-center primary fortext py-3 rounded-lg shadow-sm px-[1.5rem]">
+                <ul className="m-0 p-0 flex items-center bg-gray-50 fordarktext font-bold py-3 rounded-xl shadow-sm px-[1.5rem]">
                   <li className="w-[17%]">User ID</li>
                   <li className="w-[22%]">Name</li>
                   <li className="w-[30%]">Email Address</li>
@@ -138,7 +136,7 @@ const ShowUsers = () => {
                 {customers && customers.length > 0 ? (
                   customers.map((item: CustomerData, index: number) => (
                     <ul
-                      className="my-1 p-0 flex items-center py-3 px-[1.5rem] primary fortext rounded-lg shadow-sm"
+                      className="my-2 p-0 flex items-center py-3 px-[1.5rem]  fortext rounded-xl shadow-sm"
                       key={index}
                     >
                       <li className="w-[17%]">{index + 1}</li>

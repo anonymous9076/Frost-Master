@@ -33,11 +33,11 @@ export default function SubCategoryDropdown({
     <div className="w-full max-w-md ">
       <Listbox value={selected} onChange={setSelected}>
         <div className="relative">
-          <Listbox.Button className="w-full p-2 border border-gray-50/10 rounded-lg text-left primary">
+          <Listbox.Button className="w-full p-2 border border-gray-50/10 rounded-lg text-left forcards">
             {selected?.name || `Select ${title}`}
           </Listbox.Button>
 
-          <Listbox.Options className="absolute w-full mt-1 max-h-60 overflow-auto primary border border-gray-50/10 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg shadow-md z-40">
+          <Listbox.Options className="absolute w-full mt-1 max-h-60 overflow-auto forcards border border-gray-50/10 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg shadow-md z-40">
             {subCategoriesProp.map((category) => (
               <Listbox.Option
                 key={category._id}

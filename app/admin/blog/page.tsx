@@ -84,9 +84,9 @@ const BlogCreation = () => {
 
       <div className="flex-1 flex flex-col h-[100dvh] text-gray-800">
         {/* Header */}
-        <div className="w-full h-[70px] py-4 primary sm:px-[4rem] px-[2rem] flex items-center justify-end ">
+        <div className="w-full h-[70px] py-4  sm:px-[4rem] px-[2rem] flex items-center justify-end ">
           <span
-            className="px-5 py-2 rounded-lg adminbg fortext text-[15px] font-medium hover:light transition cursor-pointer"
+            className="px-5 py-2 rounded-lg forbtn text-[15px] hover:!text-white font-medium hover:light transition cursor-pointer"
             onClick={() => setShowModel1((prev) => !prev)}
           >
             {!showModel1 ? "+ New Blog" : "Back"}
@@ -97,13 +97,13 @@ const BlogCreation = () => {
         <div className=" max-w-[90dvw] mx-auto w-full  h-full  overflow-x-auto overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {showModel1 || showEditModel ? (
             showModel1 ? (
-              <div className="px-[5%]  w-[90%] my-3 primary  mx-auto rounded-lg  overflow-x-auto  h-[90%] py-[2rem] text-[14px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden  ">
+              <div className="px-[5%]  w-[90%] my-3 forcards  mx-auto rounded-lg  overflow-x-auto  h-[90%] py-[2rem] text-[14px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden  ">
                 <BlogForm handleCloseModel1={handleCloseModel1}></BlogForm>
               </div>
             ) : (
               <div className="h-full w-full flex items-center justify-center rounded-lg overflow-hidden">
 
-              <div className="px-[5%]  w-[90%] my-3 primary  mx-auto rounded-lg  overflow-x-auto  h-[90%] py-[2rem] text-[14px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
+              <div className="px-[5%]  w-[90%] my-3 forcards  mx-auto rounded-lg  overflow-x-auto  h-[90%] py-[2rem] text-[14px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
                 <EditBlogForm
                   blogId={blogId}
                   handleCloseModel1={handleCloseModel1}
@@ -112,10 +112,10 @@ const BlogCreation = () => {
                   </div>
             )
           ) : (
-            <div className="px-[2rem] sm:px-[3rem]  w-full  min-w-[900px] overflow-x-auto  pt-[2rem]  h-[92%]  text-[14px] ">
+            <div className="px-[2rem] sm:px-[3rem]   w-full  min-w-[900px] overflow-x-auto   h-[92%]  text-[14px] ">
               <div>
-                <div className=" h-fit max-h-[60dvh] primary rounded-lg overflow-y-auto w-full ">
-                  <ul className=" mx-0 p-0 flex items-center primary2 fortext py-3 rounded-lg shadow-sm  px-[1.5rem]">
+                <div className=" h-fit max-h-[60dvh] forcards p-5  rounded-xl overflow-y-auto w-full ">
+                  <ul className=" mx-0 p-0 font-bold fordarktext flex items-center bg-gray-50  py-3 rounded-lg shadow-sm  px-[1.5rem]">
                     <li className="w-[25%]">Title</li>
                     <li className="w-[30%]">Content</li>
                     <li className="w-[10%]"></li>
@@ -127,7 +127,7 @@ const BlogCreation = () => {
                   {blogsData ? (
                     blogsData?.map((data, index) => (
                       <div key={index}>
-                        <ul className=" my-1 p-0 flex items-center py-3 px-[1.5rem] primary2 fortext rounded-lg shadow-sm  ">
+                        <ul className=" my-2 p-0 flex items-center py-3 px-[1.5rem]  fortext rounded-lg shadow-sm  ">
                           <li className="w-[25%] line-clamp-1 pr-2 ">
                             {data.title}
                           </li>

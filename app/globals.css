@@ -30,18 +30,44 @@ li{
   font-size: 19px;
 }
 /* admin colors  */
-.adminbg{
-  background-color: #17153b;
+.adminbg {
+  background-color: #ededed; /* Soft neutral gray background */
+  color: #454545; /* Cool gray for buttons */
+
 }
-.primary{
-  background-color: #1e1b4c;
+.forcards{
+  background-color: #ffffff;
+  color:#454545 ;
 }
-.forbtn{
-  background-color: #37353E;
+
+.primary {
+  background-color: #262626; /* Muted indigo for sidebar/header/cards */
+  color: #f4f5f7; /* Cool gray for buttons */
+
 }
-.fortext{
-  color: #d1d1d1;
+
+.forbtn {
+  background-color: #454545;
+  color: #e3e2e2; /* Cool gray for buttons */
 }
+.fordarkbtn {
+  background-color: #262626;
+  color: #ababab; /* Cool gray for buttons */
+}
+
+.fortext {
+  color: #ababab; /* Dark gray text for readability */
+}
+.fordarktext{
+  color: #262626;
+}
+.forborder {
+  border-color: #f4f5f7; /* Dark gray text for readability */
+}
+.fordarkborder{
+  border-color: #454545;
+}
+
 
 @theme inline {
   --color-background: var(--background);

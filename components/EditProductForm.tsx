@@ -198,7 +198,7 @@ const EditProductForm = ({
   return (
     <div className="h-screen  flex items-center z-90 fixed top-0 left-0 w-full  bg-opacity-90 justify-end bg-black/50">
       <div className="adminbg h-[100%]  py-4 rounded-sm shadow-2xl min-w-[350px] w-[45%] ">
-        <div className="text-2xl font-bold text-[#35736E] w-full  mt-4 mb-6  text-center">
+        <div className="text-2xl font-bold fortext w-full  mt-4 mb-6  text-center">
           Edit {title}
         </div>
         <form
@@ -296,14 +296,14 @@ const EditProductForm = ({
           <div className="w-full mt-3 flex justify-end space-x-3">
             <button
               type="submit"
-              className="px-4  text-gray-600 border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
+              className="px-4  fortext border border-gray-300 font-bold py-3 rounded-lg transition duration-300"
               onClick={handleCloseModel}
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 bg-[#35736E] hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition duration-300"
+              className="px-4 forbtn font-bold py-3 rounded-lg transition duration-300"
             >
               Submit Form
             </button>

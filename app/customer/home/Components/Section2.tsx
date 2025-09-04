@@ -62,7 +62,7 @@ const Section2 = () => {
             >
               <div
                 key={index}
-                className=" hover:shadow-md hover:scale-105 transition-transform !duration-500  w-[100%]  h-[150px] md:h-[200px] relative bg-blue-400 rounded-2xl overflow-hidden"
+                className=" hover:shadow-md hover:scale-105 transition-transform !duration-500  w-[100%]  h-[150px] md:h-[200px] relative bg-[#35736E] rounded-2xl overflow-hidden"
               >
                 <Image
                   src={item.image}

@@ -22,6 +22,11 @@ const Sidebar = () => {
 
   const sidebarLinks = [
     {
+      href: "/admin/enquiry",
+      label: "Enquiry",
+      icon: <MdOutlineSupportAgent />,
+    },
+    {
       href: "/admin/users",
       label: "Customers",
       icon: <RiCustomerService2Fill />,
@@ -41,11 +46,7 @@ const Sidebar = () => {
       label: "Payments",
       icon: <MdOutlinePayments />,
     },
-    {
-      href: "/admin/enquiry",
-      label: "Enquiry",
-      icon: <MdOutlineSupportAgent />,
-    },
+    
     {
       href: "/admin/proforma",
       label: "Proforma",
@@ -80,7 +81,7 @@ const Sidebar = () => {
     <>
       {active ? (
         <div className="h-full w-[15%] min-w-[250px] relative flex flex-col  !transition-all duration-500 ease-in-out primary">
-          <div className=" w-full h-[70px] border-b-1 border-gray-500 text-left gap-2 py-4 text-white/80 text-[18px] font-black flex items-center overflow-hidden justify-between px-3 ">
+          <div className=" w-full h-[70px] border-b-1 border-gray-500 text-left gap-1 py-4 fortext/80 text-[18px] font-black flex items-center overflow-hidden justify-between px-4 ">
             
             <span className="flex items-center  whitespace-nowrap flex-1 h-fit ">
               <Image
@@ -93,7 +94,7 @@ const Sidebar = () => {
               ></Image>
             </span>
             <span
-              className="text-white/80 w-[10%] text-[22px]"
+              className="fortext w-[10%] text-[22px]"
               onClick={() => setActive(false)}
             >
               <TbLayoutSidebarLeftCollapseFilled />
@@ -108,14 +109,14 @@ const Sidebar = () => {
                   href={item.href}
                   className={`py-3 ${
                     activePage === item.href
-                      ? "adminbg fortext"
+                      ? "forbtn"
                       : "fortext"
-                  } w-full flex items-center px-4 rounded-lg transition-all duration-500 ease-in-out hover:shadow-lg hover:bg-gradient-to-r hover:from-[#17153b] hover:to-[#1e1b4c] hover:fortext gap-3 text-[16px] group`}
+                  } w-full flex items-center px-4 rounded-lg transition-all duration-500 ease-in-out hover:shadow-lg hover:bg-[#454545] gap-3 text-[16px] group`}
                   title={item.label}
                 >
                   <span
                     className={`${
-                      activePage === item.href ? "fortext" : " text-white"
+                      activePage === item.href ? "fortext" : " fortext"
                     } transition-all duration-500 ease-in-out group-hover:fortext text-[22px]`}
                   >
                     {item.icon}
@@ -127,7 +128,7 @@ const Sidebar = () => {
 
             <div
               onClick={logoutUser}
-              className="py-2 w-full cursor-pointer rounded-lg adminbg fortext font-bold text-center flex gap-2 items-center justify-center "
+              className="py-2 w-full cursor-pointer rounded-lg forbtn font-bold text-center flex gap-2 items-center justify-center "
             >
               <RiLogoutCircleLine /> Logout
             </div>
@@ -137,7 +138,7 @@ const Sidebar = () => {
         <div className="h-full w-[60px] min-w-[60px] flex flex-col  !transition-all duration-500 ease-in-out relative primary">
           <div
             onClick={() => setActive(true)}
-            className="h-[70px] w-full text-white  border-b-2  text-center  text-[25px] font-black flex items-center justify-center "
+            className="h-[70px] w-full fortext  border-b-2  text-center  text-[25px] font-black flex items-center justify-center "
           >
             <TbLayoutSidebarLeftExpandFilled />{" "}
           </div>
@@ -146,19 +147,19 @@ const Sidebar = () => {
             <Link
             key={index}
               href={item.href}
-              className={`py-3  w-[90%] mx-auto flex items-center justify-center rounded-lg hover:shadow-lg hover:bg-[#35736E] hover:text-white ${
+              className={`py-3  w-[90%] mx-auto flex items-center justify-center rounded-lg hover:shadow-lg hover:bg-[#35736E] hover:fortext ${
                 activePage ===item.href
-                  ? "adminbg "
-                  : "text-white"
+                  ? "forbtn "
+                  : "fortext"
               }  gap-3 text-[16px] group`}
               title={item.label}
             >
               {" "}
               <span
-                className={`group-hover:text-white  ${
+                className={`group-hover:fortext  ${
                   activePage === item.href
-                    ? "fortext"
-                    : "text-white"
+                    ? "fortext "
+                    : "fortext"
                 }  text-[22px]`}
               >
                 {item.icon}
@@ -169,7 +170,7 @@ const Sidebar = () => {
           </div>
           <div
             onClick={logoutUser}
-            className="py-2 w-[90%] cursor-pointer mx-auto rounded-lg adminbg fortext font-bold flex items-center justify-center text-center "
+            className="py-2 w-[90%] cursor-pointer mx-auto rounded-lg forbtn  font-bold flex items-center justify-center text-center "
             title="Logout"
           >
             <RiLogoutCircleLine></RiLogoutCircleLine>
